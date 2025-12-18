@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import './App.css'
 
 function App() {
   const [activeSection, setActiveSection] = useState('hero')
-  const { scrollYProgress } = useScroll()
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -305,7 +303,7 @@ function App() {
               'Vue',
               'Next.js',
               'MongoDB'
-            ].map((skill, index) => (
+            ].map((skill) => (
               <motion.div
                 key={skill}
                 className="skill-item"
@@ -376,7 +374,7 @@ function App() {
                 tags: ['Next.js', 'TypeScript', 'Stripe'],
                 color: '#e74c3c'
               }
-            ].map((project, index) => (
+            ].map((project) => (
               <motion.div
                 key={project.title}
                 className="project-card"
